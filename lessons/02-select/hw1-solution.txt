@@ -1,0 +1,40 @@
+CREATE TABLE IF NOT EXISTS weekdays(
+number INT,
+weekday VARCHAR(20),
+PRIMARY KEY (weekday)
+);
+
+SHOW CREATE TABLE weekdays \G
+
+INSERT INTO weekdays VALUES
+	(1, 'Sunday'),
+	(2, 'Monday'),
+	(3, 'Tuesday'),
+	(4, 'Wednesday'),
+	(5, 'Thursday'),
+	(6, 'Friday'),
+	(7, 'Saturday');
+
+SELECT * FROM weekdays;
+
+SELECT * FROM weekdays WHERE length(weekday) < 7;
+
+INSERT INTO weekdays VALUES (3, 'Среда');
+
+SELECT * FROM weekdays WHERE char_length(weekday) < 7;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

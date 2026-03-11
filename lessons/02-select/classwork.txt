@@ -1,0 +1,48 @@
+SELECT name, price FROM products;
+SELECT productCode, price, quantity FROM products;
+SELECT * FROM products WHERE price > 1;
+SELECT * FROM products WHERE quantity < 5000;
+SELECT * FROM products WHERE productCode = 'PEN';
+SELECT * FROM products WHERE name <= 'Pen Blm';
+SELECT * FROM products WHERE name LIKE '%Red%';
+INSERT INTO products VALUES
+        (NULL, 'MRK', 'Marker Red', 2000, 2.49),
+        (NULL, 'MRK', 'Marker Blue', 3000, 2.39);
+SELECT * FROM weekdays WHERE weekday NOT LIKE '_______%';
+SELECT * FROM products WHERE productCode LIKE 'PEN';
+UPDATE products SET quantity = quantity + 1000 WHERE productCode = 'MRK';
+UPDATE products SET price = price * 1.1;
+SELECT * FROM products WHERE quantity >= 5000 AND name LIKE 'Pen %';
+SELECT * FROM products WHERE productCode = 'PEC' OR productCode = 'MRK';
+SELECT * FROM products WHERE quantity >= 2000 AND quantity <= 4000;
+SELECT * FROM products WHERE productCode IN ('PEC', 'MRK');
+SELECT * FROM products WHERE quantity BETWEEN 2000 AND 4000;
+-- SELECT * FROM products WHERE productCode != NULL; Wrong way
+SELECT * FROM products WHERE productCode IS NOT NULL;
+SELECT * FROM products ORDER BY quantity;
+SELECT * FROM products ORDER BY quantity DESC;
+SELECT * FROM products ORDER BY quantity DESC, price;
+SELECT * FROM products ORDER BY productCode;
+SELECT * FROM weekdays ORDER BY number;
+SELECT * FROM weekdays WHERE weekday != 'Среда' ORDER BY number;
+SELECT name, quantity, price FROM products WHERE productCode IN ('PEN', 'MRK') ORDER BY quantity;
+SELECT name, quantity, price FROM products WHERE productCode IN ('PEN', 'MRK') ORDER BY quantity LIMIT 3;
+SELECT name, quantity, price FROM products WHERE productCode IN ('PEN', 'MRK') ORDER BY quantity LIMIT 2,3;
+SELECT productID AS ID, productCode AS Code, name AS `Product name`, quantity, price FROM products;
+SELECT CONCAT(productCode, ' - ', name) AS `Product Description`, price FROM products;
+SELECT CONCAT(productCode, ' - ', name) AS `Product Description`, (quantity * price) AS Cost FROM products;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
