@@ -1,0 +1,23 @@
+1. Top Price per Product Code
+   ---------------------------
+   For each productCode, retrieve all products (name, price) whose price is the maximum in their group.
+
+2. Product Codes with More Than Two Entries
+   ----------------------------------------
+   Display the productCodes that have more than two rows in the table.
+
+3. Total Value per Product Code
+   ----------------------------
+   Calculate the total value (price × quantity) of products for each productCode and sort the result in descending order.
+
+4. Top 3 Most Expensive Products
+   -----------------------------
+   Show the names and prices of the three most expensive products in the entire table.
+
+5. Products with Top 3 Unique Prices
+   ---------------------------------
+   Find all products whose price is among the top 3 distinct prices in the table.
+
+6. Product Codes Below Average Price
+   ---------------------------------
+   Retrieve the productCodes whose average price is below the overall average price across all products.
