@@ -1,0 +1,11 @@
+1) Show all information about products, supplied by 'ABC Traders'
+2) Show Total Cost of all products supplied by suppliers: 'XYZ Company', 'QQ Corp'.
+3) Show average price of supplying products per supplier.
+4) Show the information about supplier, which supplies maximal number of products by names: 
+   `Supplier Name`   `Supplier Phone`  `Product Names`
+5) Find the supplier of cheapest Marker (by code MRK) and print its name, phone and Marker price
+
+6*) Show the information about supplier, which supplies maximal number of products by `productCode`:
+   `Supplier Name`   `Supplier Phone`  `Number Of Product Codes`
+
+
