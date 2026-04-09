@@ -1,0 +1,80 @@
+1. Top Price per Product Code
+   ---------------------------
+   For each productCode, retrieve all products (name, price) whose price is the maximum in their group.
+   
+   SELECT productCode, name, price
+    FROM products
+    WHERE (price) IN (
+    SELECT MAX(price)
+    FROM products
+    GROUP BY productCode);
+   
+   SELECT productCode, name, price
+    FROM products
+    WHERE (productCode, price) IN (
+    SELECT productCode, MAX(price)
+    FROM products
+    GROUP BY productCode);
+);
+
+
+2. Product Codes with More Than Two Entries
+   ----------------------------------------
+   Display the productCodes that have more than two rows in the table.
+   
+   SELECT productCode, COUNT(*) AS `Total items`
+    FROM products
+    GROUP BY productCode
+    HAVING `Total items` > 2;
+
+3. Total Value per Product Code
+   ----------------------------
+   Calculate the total value (price × quantity) of products for each productCode and sort the result in descending order.
+   
+   SELECT productCode, SUM(quantity * price) AS `Total cost`
+    FROM products
+    GROUP BY productCode
+    ORDER BY `Total cost` DESC;
+
+4. Top 3 Most Expensive Products
+   -----------------------------
+   Show the names and prices of the three most expensive products in the entire table.
+   
+   SELECT name, productCode, price
+    FROM products
+    ORDER BY price DESC
+    LIMIT 3;
+
+5. Products with Top 3 Unique Prices
+   ---------------------------------
+   Find all products whose price is among the top 3 distinct prices in the table.
+   
+   SELECT name, productCode, price
+    FROM products
+    WHERE price IN (SELECT DISTINCT price FROM products ORDER BY price DESC LIMIT 3);
+    -- ERROR 1235 (42000): This version of MySQL doesn't yet support 'LIMIT & IN/ALL/ANY/SOME subquery'
+   
+   SELECT DISTINCT price FROM products ORDER BY price DESC LIMIT 3;
+   -- 500, 2.74, 2.63
+   SELECT name, productCode, price
+    FROM products
+    WHERE price IN (500, 2.74, 2.63);
+   
+   SELECT p.name, p.productCode, p.price
+    FROM products p
+    JOIN (
+      SELECT DISTINCT price FROM products ORDER BY price DESC LIMIT 3  
+    ) tp
+    ON p.price = tp.price;
+   
+
+6. Product Codes Below Average Price
+   ---------------------------------
+   Retrieve the productCodes whose average price is below the overall average price across all products.
+   
+   SELECT productCode, SUM(price * quantity) / SUM(quantity) AS `Average price`
+    FROM products
+    GROUP BY productCode
+    HAVING SUM(price * quantity) / SUM(quantity) < (
+        SELECT SUM(price * quantity) / SUM(quantity) FROM products
+    );

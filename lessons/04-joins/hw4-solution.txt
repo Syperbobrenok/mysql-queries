@@ -1,0 +1,69 @@
+-- 1. Show all information about products, supplied by 'ABC Traders'
+
+SELECT p.*, s.name AS `Supplier`
+      FROM products_suppliers ps
+      JOIN products p ON ps.productID = p.productID
+      JOIN suppliers s ON ps.supplierID = s.supplierID
+      WHERE s.name = 'ABC Traders';
+
+--2. Show Total Cost of all products supplied by suppliers: 'XYZ Company', 'QQ Corp'
+
+SELECT SUM(p.quantity * p.price) AS 'Total cost'
+      FROM products_suppliers ps
+      JOIN products p ON ps.productID = p.productID
+      JOIN suppliers s ON ps.supplierID = s.supplierID
+      WHERE s.name IN ('XYZ Company',  'QQ Corp');
+
+--3. Show average price of supplying products per supplier
+
+SELECT CAST(SUM(p.quantity * p.price)/SUM(p.quantity) AS DECIMAL(7,2)) AS `Average price`,
+      s.name AS `Supplier`
+      FROM products_suppliers ps
+      JOIN products p ON ps.productID = p.productID
+      JOIN suppliers s ON ps.supplierID = s.supplierID
+      GROUP BY s.supplierId;
+
+--4. Show the information about supplier, which supplies maximal number of products by names: 
+   `Supplier Name`   `Supplier Phone`  `Product Names`
+
+SELECT s.name AS `Supplier Name`, s.phone AS `Supplier Phone`, 
+      COUNT(DISTINCT p.name) AS `Product Names` 
+      FROM products_suppliers ps
+      JOIN products p ON ps.productID = p.productID
+      JOIN suppliers s ON ps.supplierID = s.supplierID
+      GROUP BY s.supplierID
+      ORDER BY 3 DESC 
+      LIMIT 1;
+--5. Find the supplier of cheapest Marker (by code MRK) and print its name, phone and Marker price
+
+SELECT s.name AS `Supplier`,
+      s.phone AS `Supplier phone`,
+      p.price AS `Minimal price` 
+      FROM products_suppliers ps
+      JOIN products p ON ps.productID = p.productID
+      JOIN suppliers s ON ps.supplierID = s.supplierID
+      WHERE p.price = (SELECT MIN(price) FROM products WHERE productCode='MRK') AND productCode='MRK'
+      LIMIT 1;
+
+SELECT s.name AS `Supplier`,
+      s.phone AS `Supplier phone`,
+      p.price AS `Product price` 
+      FROM products_suppliers ps
+      JOIN products p ON ps.productID = p.productID
+      JOIN suppliers s ON ps.supplierID = s.supplierID
+      WHERE p.productCode='MRK'
+      ORDER BY p.price
+      LIMIT 1;
+
+--6.  Show the information about supplier, which supplies maximal number of products by `productCode`:
+   `Supplier Name`   `Supplier Phone`  `Number Of Product Codes`
+
+SELECT s.name AS `Supplier`, s.phone AS `Supplier Phone`, 
+      COUNT(DISTINCT p.productCode) AS 'Number Of Product Codes' 
+      FROM products_suppliers ps
+      JOIN products p ON ps.productID = p.productID
+      JOIN suppliers s ON ps.supplierID = s.supplierID
+      GROUP BY s.supplierID
+      ORDER BY 3 DESC 
+      LIMIT 1;
+
